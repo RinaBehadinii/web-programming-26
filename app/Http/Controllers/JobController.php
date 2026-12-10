@@ -19,7 +19,7 @@ class JobController extends Controller
     public function index() : View
     {
         //
-       $jobs = Job::all();
+       $jobs = Job::paginate(12);
 
         return view("jobs.index",
         compact( 'jobs'));
@@ -64,7 +64,7 @@ class JobController extends Controller
             'company_website' => 'nullable|url',
         ]);
 
-        $validatedData['user_id'] = auth()->user->id;
+        $validatedData['user_id'] = auth()->user()->id;
 
          // Check if a file was uploaded
         if ($request->hasFile('company_logo')) {
