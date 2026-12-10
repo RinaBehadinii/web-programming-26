@@ -156,6 +156,10 @@ class JobController extends Controller
         // Delete the job
         $job->delete();
 
+        if(request()->query('from') === 'dashboard') {
+            return redirect()->route("dashboard")->with("success", "Job deleted successfully");
+        }
+
         return redirect()->route('jobs.index')->with('success', 'Job listing deleted successfully!');
     }
 
